@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Exame de Consciência</title>
+<meta name="claude:search" content="Exame de consciência católico interativo para preparar a confissão. Cada pergunta tem uma caixa de marcação; os itens marcados formam uma lista no final, com campo de comentário individual. Os dados ficam só na aba do navegador e podem ser apagados com um botão.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Exame de consciência para preparar uma boa confissão.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exame de Consciência">
+<meta property="og:description" content="Preparação para uma boa confissão">
+<meta property="og:image" content="https://SEU-DOMINIO.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f8f4ea;--card:#fff;--ink:#2a2622;--mut:#7a7168;--acc:#8a6a2b;--line:#e6dcc6;--sel:#f3ead3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1917;--card:#252220;--ink:#ece6dc;--mut:#a39a8f;--acc:#d9b86c;--line:#3a3532;--sel:#3a3224}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px;position:relative;z-index:1}
+.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;opacity:.1;color:var(--acc)}
+.wm svg{width:min(78vw,400px);height:auto}
+h1{font-size:1.7rem;margin:.2em 0;color:var(--acc);text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 16px}
+.note{font:14px/1.4 system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--mut);margin-bottom:16px}
+.prayer{font-style:italic;background:var(--card);border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0}
+details{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:12px 14px;font-weight:bold;color:var(--acc);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;font-weight:normal;color:var(--mut);font-size:.85rem}
+summary .n{float:right;font:13px system-ui,sans-serif;background:var(--acc);color:var(--bg);border-radius:20px;padding:1px 9px}
+label{display:flex;gap:10px;align-items:flex-start;padding:9px 14px;border-top:1px solid var(--line);cursor:pointer}
+label.on{background:var(--sel)}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+h2{color:var(--acc);font-size:1.3rem;margin:28px 0 8px}
+.item{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.item b{display:block;margin-bottom:2px}.item i{font:12px system-ui,sans-serif;color:var(--mut)}
+textarea{width:100%;box-sizing:border-box;min-height:70px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;resize:vertical}
+button{font:15px system-ui,sans-serif;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;background:var(--acc);color:var(--bg);margin:4px 6px 4px 0}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.empty{color:var(--mut);font-style:italic}
+@media print{.note,details:not([open]),button{display:none}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M14 290V125Q14 40 100 8Q186 40 186 125V290Z"/><path d="M36 290V128Q36 66 100 38Q164 66 164 128V290"/><path d="M100 82V250M68 130H132" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="130" r="20" stroke-width="2"/><path d="M8 290H192"/></svg></div>
+<main>
+<h1>Exame de Consciência</h1>
+<p class="sub">Preparação para uma boa confissão</p>
+<div class="note">Suas marcações e comentários ficam salvos apenas temporariamente nesta aba, neste aparelho. Se a página recarregar, nada se perde, porém, ao fechar a aba ou clicar no botão “Concluir confissão e apagar tudo”, tudo é apagado para sempre. Nada sai do seu celular, nada é enviado a nenhum servidor.</div>
+<div class="prayer"><b>Oração inicial.</b> Senhor Pai Santo, iluminai o meu coração com a graça do Espírito Santo, para poder reconhecer com humildade os meus pecados e confessá-los com clareza e arrependimento sincero. Por Cristo Nosso Senhor. Amém.</div>
+<div id="sections"></div>
+<h2>Minha lista para a confissão</h2>
+<div id="list"></div>
+<div class="prayer"><b>Ato de contrição.</b> Meu Deus, porque Sois infinitamente bom, eu Vos amo de todo o meu coração, pesa-me de Vos ter ofendido, e, com o auxílio da Vossa Divina Graça e Infinita Misericórdia, proponho firmemente emendar-me e nunca mais Vos tornar a ofender; peço e espero o perdão das minhas culpas, pela Vossa Infinita Misericórdia. Amém.</div>
+<div class="note" style="margin-top:16px"><b>Para uma boa confissão:</b> examinar bem a consciência; estar sinceramente arrependido; ter o firme propósito de não mais pecar; confessar os pecados com sinceridade, clareza e brevidade, dizendo o número de vezes dos pecados graves; cumprir a penitência indicada pelo confessor.</div>
+<div id="end"></div>
+<div class="prayer"><b>Oração de agradecimento.</b> Senhor Jesus, agradeço-Vos de todo o coração a graça de minha confissão e o perdão recebido. Dai-me a força de perdoar de coração a todos os que me ofenderam e fazei que eu possa reparar com amor e generosidade todo o mal que tenha causado a alguém. Dai-me Vossa Santa bênção e a toda a minha família! Amém. <i>Pai-Nosso, Ave-Maria, Glória ao Pai.</i></div>
+</main>
+<script>
+const D=[
+["Antes de examinar","Perguntas iniciais",[
+"Faz muito tempo que não me confesso?","Escondi conscientemente algum pecado grave em alguma confissão anterior?","Deixei de dizer o número de vezes que cometi algum pecado grave?","Fui genérico demais ao confessar meus pecados?","Deixei de cumprir a penitência que me foi imposta?","Deixei de reparar injustiças que cometi?","Comunguei em pecado mortal?","Deixei de respeitar o jejum eucarístico de uma hora antes da comunhão?","Falta-me arrependimento verdadeiro, ou esforço para não pecar mais?"]],
+["1º Mandamento","Amar a Deus sobre todas as coisas",[
+"Duvidei voluntariamente da existência de Deus Pai, Filho e Espírito Santo?","Revoltei-me contra Deus nos meus sofrimentos?","Deixei-me levar pelo desespero?","Duvidei da bondade ou da onipotência de Deus?","Tive ódio a Deus?","Esperei a vida eterna sem abandonar o pecado?","Esperei a vida eterna confiando apenas nos meus esforços?","Pequei com a intenção de me confessar mais tarde?","Duvidei ou neguei deliberadamente alguma verdade revelada por Deus e ensinada pela Igreja?","Deixei de rezar diariamente com atenção e devoção?","Frequentei os sacramentos de má vontade?","Deixei de ler e meditar a Palavra de Deus?","Deixei de formar-me na fé com a ajuda do Catecismo da Igreja Católica?","Defendi, por exemplo, que podemos nos confessar só diretamente a Deus, que o “casamento” civil entre batizados é aceitável em certos casos, ou que todas as religiões são iguais?","Li, ouvi ou vi algo contra Deus, contra a Igreja ou contra os bons costumes?","Recebi indignamente algum sacramento?","Faltei ao respeito com as coisas santas (conversando ou brincando na igreja, vestindo-me indecentemente, omitindo a genuflexão diante do Santíssimo)?","Coloquei a minha vontade, o dinheiro, o trabalho, os divertimentos, o prazer, a fama, o poder ou alguma coisa criada em primeiro lugar na minha vida?","Adorei ou invoquei Satanás?","Usei coisas, li textos ou ouvi músicas que invocam explicitamente o demônio?","Fui supersticioso?","Pratiquei magia ou espiritismo, ou procurei bruxas, médiuns ou curandeiros?","Pratiquei adivinhação (astrologia, jogo do copo, pêndulo, tarô, leitura de mão ou semelhantes)?","Acreditei em horóscopos?","Usei amuletos (ferradura, figa, cristais ou semelhantes)?","Acreditei nas “energias”, na Nova Era, na reencarnação, no Reiki ou em coisas semelhantes?"]],
+["2º Mandamento","Não tomar o santo nome de Deus em vão",[
+"Blasfemei ou falei sem respeito contra Deus, os Santos ou as coisas santas?","Falei mal da Igreja, do Papa, dos Bispos ou dos Padres?","Pronunciei levianamente o Nome de Deus, por exemplo em piadas?","Achei graça em piadas assim?","Jurei sabendo que era falso o que prometia?","Jurei fazer algo injusto ou ilícito?","Roguei pragas?","Deixei de cumprir algum voto ou promessa?"]],
+["3º Mandamento","Guardar domingos e festas de guarda",[
+"Faltei à Missa no domingo ou em algum dia santo?","Cheguei tarde à Missa por culpa própria?","Trabalhei, ou mandei trabalhar, nesses dias sem grave necessidade?","Deixei de dedicar nesses dias mais tempo a Deus, à família, aos pobres, aos doentes e ao descanso?"]],
+["4º Mandamento","Honrar pai e mãe",[
+"Desobedeci aos meus pais enquanto estive sob sua tutela?","Faltei com amor, gratidão e respeito para com eles?","Deixei de ajudá-los espiritual e materialmente?","Entristeci-os com minhas atitudes e comportamentos?","Abandonei-os na velhice ou na doença?","Deixei de rezar por eles?","Zanguei-me com meus irmãos?","Maltratei meus irmãos?","Deixei de transmitir a fé aos meus filhos?","Atrasei o batismo ou a primeira comunhão deles?","Deixei de me empenhar na educação deles?","Deixei de defendê-los do pecado?","Dei-lhes maus exemplos?","Deixei de corrigir com firmeza e paciência os seus defeitos?","Fui amável com estranhos e pouco amável na vida de família?","Usei palavras duras com meu esposo(a)?","Discuti diante dos filhos?","Faltei ao respeito com meu esposo(a)?","Deixei de ajudar meus familiares nas necessidades espirituais ou materiais, dentro das minhas possibilidades?","Deixei de guardar a abstinência de carne nas sextas-feiras?","Deixei de jejuar na Quarta-Feira de Cinzas e na Sexta-Feira Santa?","Deixei de me confessar ao menos uma vez por ano?","Deixei de comungar ao menos uma vez por ano, na Páscoa?","Deixei de contribuir com as necessidades da Igreja segundo minhas possibilidades?","Desobedeci ao Papa, ao meu Bispo ou ao meu Pároco?","Desobedeci às justas determinações das autoridades civis?"]],
+["5º Mandamento","Não matar",[
+"Causei prejuízos ao próximo com palavras ou obras?","Desejei mal a alguém?","Agredi alguém?","Insultei alguém?","Deixei-me levar pela ira?","Alimentei pensamentos de vingança?","Guardo ódio ou rancor no coração?","Deixei de perdoar verdadeiramente as ofensas que recebi?","Deixei de falar ou neguei a saudação a alguém?","Cheguei a ferir ou tirar a vida do próximo?","Colaborei de algum modo em atos que causaram a morte de um inocente?","Pratiquei, aconselhei ou facilitei o aborto?","Defendi o aborto em certos casos?","Fui gravemente imprudente na condução de veículos, pondo em risco a minha vida e a dos outros?","Cometi algum atentado contra a minha vida?","Alimentei pensamentos de suicídio?","Embriaguei-me ou, por gula, comi mais do que devia?","Usei drogas?","Deixei de advertir o próximo de algum perigo material ou espiritual em que se encontrava?","Escandalizei o próximo, incitando-o a pecar com minhas conversas, meu modo de vestir ou convidando-o a uma má ação?","Vesti-me sem decência?","Deixei de reparar o mal que causei pelo escândalo?"]],
+["6º e 9º Mandamentos","Castidade · Não desejar a mulher do próximo",[
+"Consenti em pensamentos ou desejos contra a castidade?","Fixei o olhar, falei ou li coisas sensuais ou obscenas?","Vi pornografia?","Procurei o prazer sexual fora do ato conjugal?","Tive liberdades indevidas no namoro?","Faltei ao respeito com o corpo da minha namorada (do meu namorado)?","Pequei contra a castidade por atos, sozinho ou acompanhado?","Havia circunstância (parentesco, matrimônio, consagração a Deus, menoridade) que tornou mais grave a ação?","Vivo maritalmente com alguém com quem não sou casado pela Igreja?","Permiti situações que me colocaram próximo ao pecado?","Expus-me a ocasiões de pecado?","Assisti a filmes ou li livros sem me informar sobre sua classificação moral?","Usei indevidamente o matrimônio, buscando o prazer fora do ato conjugal?","Neguei ao meu cônjuge os seus direitos?","Tornei voluntariamente infecundo o ato conjugal (contracepção)?","Usei pílula, preservativo, DIU, laqueadura ou interrompi o ato para evitar filhos?","Aconselhei ou defendi a contracepção?","Usei o matrimônio apenas nos dias em que julgo não haver descendência?","Faltei à fidelidade conjugal por pensamentos ou ações?","Mantenho amizades que são ocasião habitual de infidelidade, sem disposição de abandoná-las?"]],
+["7º e 10º Mandamentos","Não furtar · Não cobiçar as coisas alheias",[
+"Roubei algum objeto ou quantia em dinheiro?","Deixei de reparar os danos causados?","Tive inveja dos outros?","Cobicei as coisas alheias?","Deixei de pagar os salários devidos pelo trabalho?","Deixei de pagar os impostos?","Desperdicei tempo nas horas de trabalho?","Abusei da confiança dos meus superiores?","Prejudiquei o Estado, por exemplo abusando do seguro-desemprego ou de atestado médico?","Desrespeitei direitos autorais, copiando livros, software, filmes ou músicas contra a vontade do autor?","Deixei de devolver coisas emprestadas ou encontradas?","Aproveitei-me injustamente da desgraça alheia?","Prejudiquei o próximo nos seus bens?","Enganei o próximo cobrando mais do que o justo combinado, ou alterando a quantidade ou qualidade de bens e serviços?","Deixei de reparar as injustiças que pratiquei?","Tolerei abusos ou injustiças que tinha obrigação de impedir?","Fiz acepção de pessoas ou favoritismos?","Gastei mais do que permitem as minhas possibilidades?","Desperdicei dinheiro no jogo ou em coisas fúteis?","Descuidei das minhas coisas e as estraguei?","Deixei-me vencer pela ira ou pela revolta diante da falta de coisas necessárias?"]],
+["8º Mandamento","Não levantar falso testemunho",[
+"Disse mentiras?","Deixei de reparar os prejuízos causados por elas?","Minto habitualmente, com a desculpa de que mentiras não prejudicam ninguém?","Fiz juízos falsos ou temerários?","Colei em provas?","Revelei sem justo motivo defeitos graves alheios, ainda que reais e desconhecidos?","Caluniei, atribuindo ao próximo defeitos que não eram verdadeiros?","Falei mal dos outros baseando-me apenas em boatos?","Colaborei com calúnia, difamação ou murmuração nas conversas?","Semeei discórdias e inimizades com minhas palavras?","Exagerei os defeitos do próximo?","Gostei de ouvir falar mal do próximo?"]]
+];
+const K='exame-v1';let S={c:{},n:{}};
+try{const r=sessionStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const items={};
+const root=document.getElementById('sections');
+D.forEach((s,i)=>{
+ const d=document.createElement('details');if(i<2)d.open=false;
+ let h=`<summary>${s[0]}<small>${s[1]}</small></summary>`;
+ s[2].forEach((q,j)=>{const id=i+'-'+j;items[id]={q,t:s[0]};h+=`<label data-id="${id}"><input type="checkbox" data-id="${id}"><span>${esc(q)}</span></label>`});
+ d.innerHTML=h;root.appendChild(d);
+});
+function counts(){}
+function sync(){root.querySelectorAll('input').forEach(c=>{c.checked=!!S.c[c.dataset.id];c.parentNode.classList.toggle('on',c.checked)})}
+function renderList(){
+ const L=document.getElementById('list');const ids=Object.keys(items).filter(k=>S.c[k]);
+ if(!ids.length){L.innerHTML='<p class="empty">Nenhum item marcado ainda. Marque as perguntas acima e elas aparecerão aqui.</p>';return}
+ L.innerHTML='';
+ ids.forEach(k=>{const it=items[k],div=document.createElement('div');div.className='item';
+  div.innerHTML=`<i>${it.t}</i><b>${esc(it.q)}</b><textarea placeholder="Comentário: quantas vezes, circunstâncias, o que quer dizer ao confessor..."></textarea>`;
+  const ta=div.querySelector('textarea');ta.value=S.n[k]||'';
+  ta.addEventListener('input',()=>{S.n[k]=ta.value;save()});L.appendChild(div)});
+}
+root.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;
+ if(c.checked)S.c[c.dataset.id]=1;else delete S.c[c.dataset.id];
+ c.parentNode.classList.toggle('on',c.checked);save();counts();renderList()});
+const end=document.getElementById('end');
+function endBtn(){end.innerHTML='<button id="clr">Concluir confissão e apagar tudo</button>';
+ document.getElementById('clr').onclick=()=>{end.innerHTML='<p>Apagar todas as marcações e comentários? Isso não pode ser desfeito.</p><button id="yes">Sim, apagar tudo</button><button class="g" id="no">Cancelar</button>';
+  document.getElementById('no').onclick=endBtn;
+  document.getElementById('yes').onclick=()=>{S={c:{},n:{}};try{sessionStorage.removeItem(K)}catch(e){}sync();counts();renderList();endBtn();scrollTo({top:0})}}}
+endBtn();sync();counts();renderList();
+</script>
+</body>
+</html>
